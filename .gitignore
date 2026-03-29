@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# VS Code
+.vscode/
+
+# Environment / Secret
+addon_token
+*.key
+client_state.json
+server_meta.json
+
+# WireGuard runtime
+postup.sh
+postup.log
+wg0.conf
+
+# Development / Logs
+*.txt
+*.resolved
+test-*.sh
+*test-*.sh
+# Installer artifacts
+wireguard_addon_installer.sh
+wireguard_addon_installer.txt
+docker-push.sh
