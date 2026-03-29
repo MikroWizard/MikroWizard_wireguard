@@ -12,7 +12,7 @@ MikroWizard WireGuard Addon is a lightweight, secure, and fast WireGuard managem
 To install MikroWizard WireGuard Addon on a server already running MikroWizard:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/MikroWizard/MikroWizard_wireguard/main/install.sh | sudo bash
+curl -sSL https://raw.githubusercontent.com/MikroWizard/MikroWizard_wireguard/refs/heads/master/install.sh | sudo bash
 ```
 
 This script will:
