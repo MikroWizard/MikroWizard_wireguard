@@ -78,6 +78,13 @@ if [ -f "/opt/mikrowizard/server-conf.json" ]; then
     echo "Integrating with MikroWizard server config..."
     jq ". += {wireguard_enabled: true, wireguard_subnet: \"$SUBNET\", wireguard_token: \"$TOKEN\", wireguard_server_pubkey: \"$PUBKEY\"}" /opt/mikrowizard/server-conf.json > /tmp/server.json
     mv /tmp/server.json /opt/mikrowizard/server-conf.json
+    
+    if [ "$(docker container inspect -f '{{.State.Running}}' mikroman 2>/dev/null)" == "true" ]; then
+        echo "Reloading MikroWizard server..."
+        docker exec mikroman touch reload || echo "Error: Failed to reload mikroman container."
+    else
+        echo "Error: mikroman container is not running. Could not auto-reload server."
+    fi
 else
     echo "Warning: /opt/mikrowizard/server-conf.json not found. Skipping auto-integration."
 fi
